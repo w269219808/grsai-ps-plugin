@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  padding: 6px 8px;
+  color: #e6e6e6;
+  background: #262626;
+}
+
+.label {
+  display: block;
+  color: #bbb;
+  font-size: 11px;
+  margin: 5px 0 2px;
+  line-height: 1.2;
+}
+
+input, select, textarea {
+  width: 100%;
+  background: #1c1c1c;
+  color: #eee;
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 12px;
+  line-height: 1.25;
+  outline: none;
+}
+input, select { height: 24px; }
+select { padding: 2px 4px; }
+textarea { height: 52px; resize: vertical; }
+input:focus, select:focus, textarea:focus { border-color: #1473e6; }
+
+.row { display: flex; gap: 6px; margin-top: 1px; }
+.row > .field { flex: 1; min-width: 0; }
+
+button {
+  width: 100%;
+  margin-top: 7px;
+  padding: 5px 8px;
+  background: #1473e6;
+  color: #fff;
+  border: 1px solid #1473e6;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+button:hover { background: #0d66d0; }
+button:disabled { opacity: 0.55; cursor: default; }
+
+#status {
+  margin-top: 5px;
+  color: #9ad19a;
+  font-size: 11px;
+  word-break: break-all;
+  line-height: 1.25;
+  min-height: 14px;
+}
+</style>
+</head>
+<body>
+  <label class="label">API Key</label>
+  <input id="apiKey" type="password" placeholder="sk-xxxxxxxx" />
+
+  <label class="label">模型</label>
+  <select id="model">
+    <option value="gpt-image-2.6">gpt-image-2.6</option>
+    <option value="gpt-image-2.6-flare">gpt-image-2.6-flare</option>
+    <option value="gpt-image-2.6-sunburst">gpt-image-2.6-sunburst</option>
+    <option value="gpt-image-2.5">gpt-image-2.5</option>
+    <option value="gpt-image-2">gpt-image-2</option>
+    <option value="gpt-image-2-vip">gpt-image-2-vip</option>
+  </select>
+
+  <label class="label">提示词</label>
+  <textarea id="prompt" placeholder="描述你想生成的画面…"></textarea>
+
+  <label class="label">比例 / 尺寸</label>
+  <input id="aspectRatio" value="auto" placeholder="auto 或 1024x1024 / 16:9" />
+
+  <div class="row">
+    <div class="field">
+      <label class="label">质量</label>
+      <select id="quality">
+        <option value="auto">auto</option>
+        <option value="low">low</option>
+        <option value="medium">medium</option>
+        <option value="high">high</option>
+        <option value="xhigh">xhigh</option>
+        <option value="max">max</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="label">输出格式</label>
+      <select id="outputFormat">
+        <option value="png">png</option>
+        <option value="gif">gif</option>
+        <option value="svg">svg</option>
+      </select>
+    </div>
+  </div>
+
+  <label class="label">参考图 URL（每行一个，可留空）</label>
+  <textarea id="images" placeholder="https://图床/xxx.png"></textarea>
+
+  <button id="genBtn">生成并置入画布</button>
+  <div id="status"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>

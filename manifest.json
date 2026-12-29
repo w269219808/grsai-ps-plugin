@@ -1,0 +1,31 @@
+{
+  "id": "com.yourname.grsai",
+  "name": "Grsai 生图",
+  "version": "0.1.0",
+  "main": "index.html",
+  "manifestVersion": 5,
+  "host": {
+    "app": "PS",
+    "minVersion": "24.0.0",
+    "data": {
+      "apiVersion": 2
+    }
+  },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "grsaiPanel",
+      "label": { "default": "Grsai 生图" },
+      "minimumSize": { "width": 280, "height": 420 },
+      "maximumSize": { "width": 600, "height": 900 },
+      "preferredDockedSize": { "width": 320, "height": 520 },
+      "preferredFloatingSize": { "width": 320, "height": 520 }
+    }
+  ],
+  "requiredPermissions": {
+    "network": {
+      "domains": "all"
+    },
+    "localFileSystem": "fullAccess"
+  }
+}
