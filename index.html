@@ -5,61 +5,82 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-body {
+html, body {
+  margin: 0 !important;
+  padding: 4px 6px !important;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 12px;
-  padding: 6px 8px;
   color: #e6e6e6;
   background: #262626;
-}
-
-.label {
-  display: block;
-  color: #bbb;
-  font-size: 11px;
-  margin: 5px 0 2px;
   line-height: 1.2;
 }
 
-input, select, textarea {
-  width: 100%;
-  background: #1c1c1c;
-  color: #eee;
-  border: 1px solid #444;
-  border-radius: 4px;
-  padding: 3px 6px;
-  font-size: 12px;
-  line-height: 1.25;
-  outline: none;
+label, input, select, textarea, button {
+  margin: 0 !important;
+  font-family: inherit;
 }
-input, select { height: 24px; }
-select { padding: 2px 4px; }
-textarea { height: 52px; resize: vertical; }
-input:focus, select:focus, textarea:focus { border-color: #1473e6; }
 
-.row { display: flex; gap: 6px; margin-top: 1px; }
+.label {
+  display: block !important;
+  color: #bbb;
+  font-size: 11px;
+  margin: 4px 0 1px !important;
+  padding: 0 !important;
+  line-height: 1.15;
+}
+
+input, select, textarea {
+  width: 100% !important;
+  background: #1c1c1c !important;
+  color: #eee !important;
+  border: 1px solid #444 !important;
+  border-radius: 4px !important;
+  padding: 2px 5px !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  outline: none;
+  min-height: 0 !important;
+}
+input, select { height: 24px !important; }
+select { padding: 1px 4px !important; }
+textarea {
+  height: 50px !important;
+  min-height: 50px !important;
+  resize: vertical;
+  padding: 3px 5px !important;
+}
+input:focus, select:focus, textarea:focus { border-color: #1473e6 !important; }
+
+.row {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px !important;
+  align-items: flex-end;
+}
 .row > .field { flex: 1; min-width: 0; }
+.row > .field .label { margin-top: 2px !important; }
 
 button {
-  width: 100%;
-  margin-top: 7px;
-  padding: 5px 8px;
-  background: #1473e6;
-  color: #fff;
-  border: 1px solid #1473e6;
-  border-radius: 4px;
-  font-size: 12px;
+  width: 100% !important;
+  margin-top: 6px !important;
+  padding: 5px 8px !important;
+  background: #1473e6 !important;
+  color: #fff !important;
+  border: 1px solid #1473e6 !important;
+  border-radius: 4px !important;
+  font-size: 12px !important;
   cursor: pointer;
+  min-height: 0 !important;
 }
-button:hover { background: #0d66d0; }
+button:hover { background: #0d66d0 !important; }
 button:disabled { opacity: 0.55; cursor: default; }
 
 #status {
-  margin-top: 5px;
+  margin-top: 4px !important;
   color: #9ad19a;
   font-size: 11px;
   word-break: break-all;
-  line-height: 1.25;
+  line-height: 1.2;
   min-height: 14px;
 }
 </style>
