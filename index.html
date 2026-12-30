@@ -83,6 +83,30 @@ button:disabled { opacity: 0.55; cursor: default; }
   line-height: 1.2;
   min-height: 14px;
 }
+#status.err { color: #f48771; }
+
+#queueBox {
+  margin-top: 6px;
+  border-top: 1px solid #3a3a3a;
+  padding-top: 4px;
+}
+.queue-title {
+  font-size: 11px;
+  color: #999;
+  margin-bottom: 3px;
+}
+.queue-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  padding: 2px 0;
+  color: #ccc;
+  border-bottom: 1px dashed #333;
+}
+.queue-item .q-status { color: #9ad19a; white-space: nowrap; margin-left: 6px; }
+.queue-item .q-status.running { color: #e6c07b; }
+.queue-item .q-status.failed { color: #f48771; }
 </style>
 </head>
 <body>
@@ -127,11 +151,33 @@ button:disabled { opacity: 0.55; cursor: default; }
     </div>
   </div>
 
+  <div class="row">
+    <div class="field">
+      <div class="field">
+        <label class="label">节点</label>
+        <select id="endpoint">
+          <option value="cn">国内</option>
+          <option value="global">国际</option>
+        </select>
+      </div>
+      <label class="label">请求模式</label>
+      <select id="replyType">
+        <option value="async">异步（防超时）</option>
+        <option value="json">同步（短耗时）</option>
+      </select>
+    </div>
+  </div>
+
   <label class="label">参考图 URL（每行一个，可留空）</label>
   <textarea id="images" placeholder="https://图床/xxx.png"></textarea>
 
-  <button id="genBtn">生成并置入画布</button>
+  <button id="genBtn">提交任务（后台运行）</button>
   <div id="status"></div>
+
+  <div id="queueBox">
+    <div class="queue-title">后台任务队列</div>
+    <div id="queueList"></div>
+  </div>
 
   <script src="main.js"></script>
 </body>
